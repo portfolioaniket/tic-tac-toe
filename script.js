@@ -1,7 +1,7 @@
 arr = Array(9).fill(null);
 let currentPlayer = "X"
 AllCol = document.querySelectorAll(".col")
-
+isWinner = false;
 function checkWinner(){
     if(
         (arr[0] !=null && arr[0] == arr[1] && arr[1]==arr[2]) ||
@@ -13,6 +13,7 @@ function checkWinner(){
         (arr[0] !=null && arr[0] == arr[4] && arr[4]==arr[8]) ||
         (arr[2] !=null && arr[2] == arr[4] && arr[4]==arr[6]) 
     ){
+        isWinner = true;
         setTimeout(() => {
               alert(`winner is ${currentPlayer}`);
                 reset();
@@ -20,7 +21,7 @@ function checkWinner(){
         }, 0);
     }
     checkNull = arr.some(val => val===null)
-    if(!checkNull){
+    if(!checkNull && !isWinner){
         setTimeout(() => {
              alert("Draw");
         reset();
