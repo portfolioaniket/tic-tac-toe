@@ -20,6 +20,9 @@ function checkWinner(){
         return;
         }, 0);
     }
+    else{
+        isWinner = false;
+    }
     checkNull = arr.some(val => val===null)
     if(!checkNull && !isWinner){
         setTimeout(() => {
